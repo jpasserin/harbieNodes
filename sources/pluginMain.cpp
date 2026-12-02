@@ -1,5 +1,6 @@
 
 #include <maya/MFnPlugin.h>
+#include <maya/MGlobal.h>
 #include "../headers/AbsRotationTrackerNode.h"
 #include "../headers/CurveMultiAttachNode.h"
 #include "../headers/FkIk2BonesNode.h"
@@ -62,6 +63,8 @@ MStatus initializePlugin(MObject obj)
 		if (!status) { status.perror("registerNode"); return status; }
 	status = plugin.registerNode("CorneaBulge", CorneaBulge::id, CorneaBulge::creator,CorneaBulge::initialize, MPxNode::kDeformerNode);
 		if (!status) { status.perror("registerNode"); return status; }
+	// Must run after registerNode: the node type doesn't exist yet during CorneaBulge::initialize
+	MGlobal::executeCommand("makePaintable -attrType multiFloat -sm deformer CorneaBulge weights;");
 
 	status = plugin.registerNode("SplitMatrix", SplitMatrix::id, SplitMatrix::creator, SplitMatrix::initialize);
 		if (!status) { status.perror("registerNode"); return status; }

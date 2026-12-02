@@ -63,7 +63,7 @@ MStatus CorneaBulge::initialize(){
     attributeAffects(distances, outputGeom);
     attributeAffects(indices, outputGeom);
 
-    MGlobal::executeCommand("makePaintable -attrType multiFloat -sm deformer CorneaBulge weights;");
+    // makePaintable is called in initializePlugin: the node type doesn't exist yet while initialize() runs
 
 	return MS::kSuccess;
 }
